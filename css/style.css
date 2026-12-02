@@ -125,7 +125,7 @@ div.container {
 }
 div.karty-produktow {
     display: grid; /* ustawia karty produktów w siatce */
-    /* W Flexboksie karty z niepełnego wiersza rozciągały się szerzej niż te powyżej. Przy trzech kolumnach Grid karty w drugim wierszu trzymają się kolumn z pierwszego. */
+    /* W Flexboksie karty w niepełnym drugim wierszu były szersze niż karty w pierwszym. W Gridzie karty z drugiego wiersza trzymają się kolumn wyznaczonych przez pierwszy. */
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: var(--odstep-maly); /* dodaje odstęp między kartami */
 }
