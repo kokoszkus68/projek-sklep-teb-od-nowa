@@ -145,6 +145,12 @@ div.karta img {
     max-width: 100%; /* zapewnia, że obraz nie przekroczy szerokości karty */
     height: auto; /* zachowuje proporcje obrazu */
 }
+div.karta .cena {
+    margin-top: auto;
+    margin-bottom: 0;
+    font-weight: 700;
+    color: var(--kolor-glowny);
+}
 section.dlugi-tekst p {
     line-height: 2; /* ustawia wysokość linii dla lepszej czytelności */
     max-width:65ch; /* ustawia maksymalną szerokość tekstu */
