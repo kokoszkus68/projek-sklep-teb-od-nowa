@@ -145,6 +145,33 @@ div.karta img {
     max-width: 100%; /* zapewnia, że obraz nie przekroczy szerokości karty */
     height: auto; /* zachowuje proporcje obrazu */
 }
+div.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--odstep-maly);
+    margin-bottom: var(--odstep-duzy);
+}
+div.galeria figure {
+    margin: 0;
+    padding: var(--odstep-maly);
+    border: 1px solid var(--kolor-obramowanie);
+    border-radius: 5px;
+}
+div.galeria img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+main table {
+    width: 100%;
+    border-collapse: collapse;
+}
+main th,
+main td {
+    border: 1px solid var(--kolor-obramowanie);
+    padding: var(--odstep-maly);
+    text-align: left;
+}
 div.karta .cena {
     margin-top: auto;
     margin-bottom: 0;

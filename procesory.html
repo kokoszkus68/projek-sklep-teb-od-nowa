@@ -11,7 +11,7 @@
     <!-- Ustawia kodowanie znaków na UTF-8, aby poprawnie wyświetlać polskie znaki. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Dopasowuje szerokość strony do ekranu urządzenia i ustawia początkowe powiększenie. -->
-    <title>Quantis — sklep komputerowy</title>
+    <title>Procesory — Quantis</title>
     <!-- Ustawia tytuł widoczny na karcie przeglądarki. -->
     <link rel="stylesheet" href="css/style.css">
 
@@ -31,38 +31,44 @@
                     <li><a href="dyski.html">Dyski twarde</a></li>
                     <li><a href="monitory.html">Monitory</a></li>
                     <li><a href="klawiatury.html">Klawiatury</a></li>
+                    <li><input type="text" placeholder="Szukaj..."></li>
                 </ul>
             </nav>
         </header>
         <main>
             <h1>Procesory</h1>
-            <figure>
-                <img src="img/produkty/procesor.webp" alt="Procesor" width="30%">
-                <figcaption>Procesor Intel Core</figcaption>
-            </figure>
-            <figure>
-                <img src="img/produkty/amd.webp" alt="Procesor" width="30%">
-                <figcaption>Procesor AMD</figcaption>
-            </figure>
+            <div class="galeria">
+                <figure>
+                    <img src="img/produkty/procesor.webp" alt="Procesor Intel Core i5-13400F">
+                    <figcaption>Procesor Intel Core i5-13400F</figcaption>
+                </figure>
+                <figure>
+                    <img src="img/produkty/amd.webp" alt="Procesor AMD Ryzen 5 7600">
+                    <figcaption>Procesor AMD Ryzen 5 7600</figcaption>
+                </figure>
+            </div>
 
-            <a href="index.html">Strona główna</a>
-            <!-- każda tabela zaczyna się od tagu <table> i kończy tagiem </table> -->
-            <table border="1" width="100%">
-                <!-- tr oznacza wiersz tabeli (table row)-->
-                <tr><!-- pierwszy wiersz -->
-                    <th>nagłówek 1 kolumny</th>
-                    <th>nagłówek 2 kolumny</th>
-                    <th>nagłówek 3 kolumny</th>
+            <h2>Porównanie</h2>
+            <table>
+                <tr>
+                    <th scope="col">Parametr</th>
+                    <th scope="col">Intel Core i5-13400F</th>
+                    <th scope="col">AMD Ryzen 5 7600</th>
                 </tr>
-                <tr><!-- drugi wiersz -->
-                    <td colspan="2">komórka 1, komórka 1, komórka 1</td><!-- 1 kolumna -->
-                    <td rowspan="2">komórka 2</td><!-- 2 kolumna -->
-                    <!--<td>komórka 3</td>-->
+                <tr>
+                    <th scope="row">Rdzenie</th>
+                    <td>10 (6 wydajnościowych + 4 energooszczędne)</td>
+                    <td>6</td>
                 </tr>
-                <tr><!-- trzeci wiersz -->
-                    <td>komórka 1</td>
-                    <td>komórka 2</td>
-                    <!--<td>komórka 3</td>-->
+                <tr>
+                    <th scope="row">Maksymalne taktowanie</th>
+                    <td>4,6 GHz</td>
+                    <td>5,1 GHz</td>
+                </tr>
+                <tr>
+                    <th scope="row">Gniazdo</th>
+                    <td>LGA1700</td>
+                    <td>AM5</td>
                 </tr>
             </table>
         </main>
