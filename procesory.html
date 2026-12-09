@@ -20,32 +20,32 @@
 
 <body>
     <div class="container">
-        <!-- inline css - tego generalnie nie robimy -->
         <header>
             <img src="img/logo.png" alt="Logo Quantis">
             <nav>
                 <ul class="menu">
                     <li><a href="index.html">Strona główna</a></li>
                     <li><a href="procesory.html">Procesory</a></li>
-                    <li><a href="pamieci.html">Pamięci RAM</a></li>
-                    <li><a href="dyski.html">Dyski twarde</a></li>
-                    <li><a href="monitory.html">Monitory</a></li>
-                    <li><a href="klawiatury.html">Klawiatury</a></li>
-                    <li><input type="text" placeholder="Szukaj..."></li>
+                    <li><a href="formularz.html">Formularz</a></li>
+                    <li><input type="text" placeholder="Szukaj..." aria-label="Szukaj"></li>
                 </ul>
             </nav>
         </header>
         <main>
             <h1>Procesory</h1>
-            <div class="galeria">
-                <figure>
-                    <img src="img/produkty/procesor.webp" alt="Procesor Intel Core i5-13400F">
-                    <figcaption>Procesor Intel Core i5-13400F</figcaption>
-                </figure>
-                <figure>
-                    <img src="img/produkty/amd.webp" alt="Procesor AMD Ryzen 5 7600">
-                    <figcaption>Procesor AMD Ryzen 5 7600</figcaption>
-                </figure>
+            <div class="karty-produktow">
+                <article class="karta" id="intel">
+                    <figure>
+                        <img src="img/produkty/procesor.webp" alt="Procesor Intel Core i5-13400F">
+                        <figcaption>Procesor Intel Core i5-13400F</figcaption>
+                    </figure>
+                </article>
+                <article class="karta" id="amd">
+                    <figure>
+                        <img src="img/produkty/amd.webp" alt="Procesor AMD Ryzen 5 7600">
+                        <figcaption>Procesor AMD Ryzen 5 7600</figcaption>
+                    </figure>
+                </article>
             </div>
 
             <h2>Porównanie</h2>

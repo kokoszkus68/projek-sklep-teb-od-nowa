@@ -3,45 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Przykładowy układ — Quantis</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header><!-- to jest nagłówek strony -->
-        <div class="logo">Sklep komputerowy</div>
-        <nav class="menu">...</nav>
-    </header>
-    <main class="srodek">
-        <header></header><!-- to jest nagłówek tej czesci-->
-        <section></section>
-        <aside></aside><!-- to jest boczny panel -->
-        <footer></footer><!-- to jest stopka tej czesci-->
-    </main>
-    <footer class="dol">Stopka</footer> <!-- to jest stopka strony -->
-
-
-<p class="a">Pierwszy akapit</p>
-<p class="b">Drugi akapit</p>
-    
-<p>lorem ipsum dolor sit amet</p>
-<section>
-    <h2>To jest zawartość sekcji</h2>
-</section>
-    
-<div class="container">
-    <p>To jest zawartość diva</p>
-</div>
-
-<style> 
-.a { margin: 50px; }
-.b { margin: 50px; }
-h2 { margin-bottom: 50px; }
-.container { 
-    background-color: pink;
-    width: 400px;
-    margin: 0 auto;
- }
-
-</style>
+    <div class="container">
+        <header>
+            <img src="img/logo.png" alt="Logo Quantis">
+            <nav aria-label="Nawigacja główna">
+                <ul class="menu">
+                    <li><a href="index.html">Strona główna</a></li>
+                    <li><a href="procesory.html">Procesory</a></li>
+                    <li><a href="formularz.html">Formularz</a></li>
+                    <li><input type="text" placeholder="Szukaj..." aria-label="Szukaj"></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h1>Przykładowy układ strony</h1>
+            <section>
+                <h2>Zawartość sekcji</h2>
+                <p>Pierwszy akapit przykładowej treści.</p>
+                <p>Drugi akapit przykładowej treści.</p>
+                <p>Lorem ipsum dolor sit amet.</p>
+            </section>
+            <section>
+                <h2>Przykładowy kontener</h2>
+                <div class="karta">
+                    <p>Treść umieszczona wewnątrz kontenera.</p>
+                </div>
+            </section>
+        </main>
+        <footer>
+            <div>
+                <h3>Adres</h3>
+                <p>ul. Komputerowa 3/4<br>00-000 Miasto</p>
+            </div>
+            <div>
+                <h3>Kontakt</h3>
+                <p>Email: kontakt@sklep.pl</p>
+                <p>Telefon: 123-456-789</p>
+            </div>
+            <div>
+                <h3>Godziny otwarcia</h3>
+                <p>Poniedziałek–piątek: 09:00–17:00</p>
+                <p>Sobota: 10:00–14:00</p>
+            </div>
+        </footer>
+    </div>
 </body>
 </html>

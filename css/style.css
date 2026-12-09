@@ -12,197 +12,253 @@
     --cien-maly: 2px 2px 8px rgba(0, 0, 0, 0.5);
     --cien-duzy: 4px 4px 12px rgba(0, 0, 0, 0.7);
 }
-/* główny selektor dla wszystkich elementów */
-* { 
-    box-sizing: border-box; /* uwzględnia padding w wymiarach elementu */
+
+* {
+    box-sizing: border-box;
 }
-/* selektor po typie elementu - waga 1*/
-h1 {
-    color:var(--kolor-glowny);
-}
+
 body {
-    font-family: "Segoe UI", Arial, sans-serif; /* ustawia domyślną czcionkę dla całej strony */
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
     background-color: var(--kolor-akcent);
-    color: var(--kolor-tekst); /* ustawia kolor tekstu */
-    font-size: 16px; /* ustawia domyślny rozmiar czcionki - 16px to 1rem*/
-    line-height: 1.6; /* ustawia wysokość linii dla lepszej czytelności */
+    color: var(--kolor-tekst);
+    font-size: 16px;
+    line-height: 1.6;
 }
-h1 {
-    font-size: 2rem; /* ustawia rozmiar czcionki dla nagłówka h1 */
-    font-weight: 700; /* ustawia grubość czcionki dla nagłówka h1 */
-    margin-bottom: 1rem; /* dodaje dolny odstęp */
+
+.container {
+    display: grid;
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    grid-template-rows: auto 1fr auto;
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
 }
-h2 {
-    font-size: 1.5rem; /* ustawia rozmiar czcionki dla nagłówka h2 */
-    font-weight: 600; /* ustawia grubość czcionki dla nagłówka h2 */
-    margin-bottom: 0.75rem; /* dodaje dolny odstęp dla nagłówka h2 */
-}
-h3 {
-    margin-bottom: 1.25rem; /* dodaje dolny odstęp dla nagłówka h2 */
-    font-weight: 500; /* ustawia grubość czcionki dla nagłówka h2 */
-    margin-bottom: 0.5rem; /* dodaje dolny odstęp dla nagłówka h2 */
-}
-p {
-    font-size: 1rem; /* ustawia rozmiar czcionki dla akapitu */
-    margin-bottom: 1rem; /* dodaje dolny odstęp dla akapitu */
-}
+
 header {
-    line-height: 1.0; /* ustawia wysokość linii dla lepszej czytelności */
-    background-color: var(--kolor-tlo);
-    padding: var(--odstep-sredni); /* dodaje wewnętrzny odstęp */
+    grid-area: header;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-}
-header nav {
-    flex: 1; /* pozwala na elastyczne rozmieszczenie nawigacji */
-}
-header nav ul {
-    margin: 0; /* usuwa domyślny margines listy */
-    padding: 0; /* usuwa domyślny padding listy */
-}
-header nav ul li:last-child {
-    flex:1;
-}
-header nav ul li input {
-    width: 100%; /* input zajmuje całą szerokość ostatniego elementu listy */
-}
-header nav ul li a 
-{
-    padding: var(--odstep-maly); /* dodaje wewnętrzny odstęp */
-    transition: background-color 0.3s, color 0.3s; /* dodaje płynne przejście dla tła i koloru tekstu */
-}
-header nav ul li a:hover,
-header nav ul li a:focus
-{
-    background-color: var(--kolor-tekst);
-    color: var(--kolor-tlo); /* zmienia kolor tekstu na tle */
-}
-main {
-    background-color: var(--kolor-tlo);
+    gap: var(--odstep-sredni);
     padding: var(--odstep-sredni);
+    background-color: var(--kolor-tlo);
+    line-height: 1;
+}
+
+header > img {
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+}
+
+header nav {
+    flex: 1 1 300px;
+    min-width: 0;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--odstep-maly);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu li:last-child {
+    flex: 1 1 120px;
+}
+
+.menu input {
+    width: 100%;
+}
+
+.menu a {
+    display: block;
+    padding: var(--odstep-maly);
+    color: var(--kolor-tekst);
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.menu a:hover,
+.menu a:focus {
+    background-color: var(--kolor-tekst);
+    color: var(--kolor-tlo);
+}
+
+main {
+    grid-area: main;
+    display: grid;
+    align-content: start;
+    gap: var(--odstep-duzy);
+    min-width: 0;
+    padding: var(--odstep-sredni);
+    background-color: var(--kolor-tlo);
+}
+
+h1 {
+    margin: 0;
+    color: var(--kolor-glowny);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+h3 {
+    margin: 0;
+    font-weight: 500;
+}
+
+p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+a {
+    color: var(--kolor-tekst);
 }
 
 main > section {
-    margin-bottom: var(--odstep-duzy);
-    padding-bottom: var(--odstep-sredni); /* dodaje dolny odstęp */
-    border-bottom: 3px dotted var(--kolor-obramowanie); /* dodaje dolne obramowanie, moglbym napisac rgba(0,0,0,1) */
-}
-main > section > h2 {
-    margin-top: 0px;
-}
-/* selektor po klasie  - waga 10*/
-.menu {
-    list-style: none; /* pozbęde się kropek przy elementach listy */
-    display: flex; /* ustawia elementy menu w linii */
-    flex-direction: row; /* ustawia kierunek elementów w wierszu */
-    gap: var(--odstep-maly); /* dodaje odstęp między elementami menu */
-    align-items: center; /* wyrównuje elementy menu w pionie */
-}
-.menu li {
-    
+    display: grid;
+    gap: var(--odstep-sredni);
+    padding-bottom: var(--odstep-sredni);
+    border-bottom: 3px dotted var(--kolor-obramowanie);
 }
 
-.menu-pionowe {
-    /* jeśli chcielibyśmy ustawić menu w kolumnie */
-    display: flex;
-    flex-direction: column;
+main ul {
+    margin: 0;
+    padding-left: var(--odstep-duzy);
 }
 
-/* selektor po identyfikatorze - waga 100 */
 #logo {
     font-size: 2rem;
     font-weight: bold;
 }
-/* selektor po elemencie potomnym */
-a {
-    text-decoration: none; /* usuwa podkreślenie linków */
-    color: var(--kolor-tekst); /* ustawia kolor linków na czarny */
+
+.karty-produktow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--odstep-sredni);
 }
-div.container {
-    max-width: 1100px;
-    margin: 0 auto; /* centruje kontener */
-}
-div.karty-produktow {
-    display: grid; /* ustawia karty produktów w siatce */
-    /* W Flexboksie karty w niepełnym drugim wierszu były szersze niż karty w pierwszym. W Gridzie karty z drugiego wiersza trzymają się kolumn wyznaczonych przez pierwszy. */
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: var(--odstep-maly); /* dodaje odstęp między kartami */
-}
-div.karta {
+
+.karta {
     display: flex;
     flex-direction: column;
-    border: 1px solid var(--kolor-obramowanie); /* dodaje obramowanie */
-    padding: var(--odstep-maly); /* dodaje wewnętrzny odstęp */
-    border-radius: 5px; /* zaokrągla rogi karty */
-    margin-bottom: var(--odstep-sredni); /* dodaje dolny odstęp */
-    box-shadow: var(--cien-maly); /* dodaje cień do karty */
-}
-div.karta:hover {
-    box-shadow: var(--cien-duzy); /* dodaje cień do karty przy najechaniu */
-}
-div.karta img {
-    max-width: 100%; /* zapewnia, że obraz nie przekroczy szerokości karty */
-    height: auto; /* zachowuje proporcje obrazu */
-}
-div.galeria {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: var(--odstep-maly);
-    margin-bottom: var(--odstep-duzy);
+    min-width: 0;
+    padding: var(--odstep-maly);
+    border: 1px solid var(--kolor-obramowanie);
+    border-radius: 5px;
+    box-shadow: var(--cien-maly);
 }
-div.galeria figure {
+
+.karta:hover {
+    box-shadow: var(--cien-duzy);
+}
+
+.karta figure {
+    display: grid;
+    gap: var(--odstep-maly);
+    margin: 0;
+}
+
+.karta img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.cena {
+    margin-top: auto;
+    margin-bottom: 0;
+    color: var(--kolor-glowny);
+    font-weight: 700;
+}
+
+.galeria figure {
+    display: grid;
+    gap: var(--odstep-maly);
     margin: 0;
     padding: var(--odstep-maly);
     border: 1px solid var(--kolor-obramowanie);
     border-radius: 5px;
 }
-div.galeria img {
+
+.galeria img {
     width: 100%;
     height: 250px;
     object-fit: cover;
 }
-main table {
+
+table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
+    overflow-wrap: anywhere;
 }
-main th,
-main td {
-    border: 1px solid var(--kolor-obramowanie);
+
+th,
+td {
     padding: var(--odstep-maly);
+    border: 1px solid var(--kolor-obramowanie);
     text-align: left;
 }
-div.karta .cena {
-    margin-top: auto;
-    margin-bottom: 0;
-    font-weight: 700;
-    color: var(--kolor-glowny);
-}
-section.dlugi-tekst p {
-    line-height: 2; /* ustawia wysokość linii dla lepszej czytelności */
-    max-width:65ch; /* ustawia maksymalną szerokość tekstu */
-}
-footer {
-    background-color: var(--kolor-tlo);
-    padding: var(--odstep-sredni); /* dodaje wewnętrzny odstęp */
-    display: flex;
-    flex-wrap: wrap; /* pozwala elementom stopki zawijać się w przypadku braku miejsca */
-    justify-content: space-around;
-    gap: var(--odstep-duzy); /* dodaje odstęp między elementami stopki */
-}
-footer div 
-{
-    min-width: 200px; /* ustawia minimalną szerokość divów w stopce */
-    flex: 1; /* pozwala divom w stopce rosnąć i kurczyć się w zależności od dostępnego miejsca */   
-}
-footer td 
-{
-    text-align: center; /* centruje tekst w komórkach tabeli */
-}
-/* Dopasowanie szerokiego logo Quantis */
-header > img { width: 200px; height: auto; object-fit: contain; }
 
-article {
-    background-color: var(--kolor-akcent);
- transition: background-color 0.3s, color 0.3s; /* dodaje płynne przejście dla tła i koloru tekstu */
+section.dlugi-tekst p {
+    max-width: 65ch;
+    line-height: 2;
+}
+
+footer {
+    grid-area: footer;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: var(--odstep-duzy);
+    padding: var(--odstep-sredni);
+    background-color: var(--kolor-tlo);
+}
+
+footer div {
+    display: grid;
+    align-content: start;
+    gap: var(--odstep-maly);
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+footer td {
+    text-align: center;
+}
+
+form {
+    display: grid;
+    gap: var(--odstep-maly);
+}
+
+fieldset {
+    display: grid;
+    gap: var(--odstep-maly);
+    min-width: 0;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
 }
